@@ -1,0 +1,330 @@
+body {
+  background: linear-gradient(120deg, #ffd6f3 0%, #b2f0ff 100%);
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+.center-box {
+  background: rgba(255,255,255,0.92);
+  padding: 40px 30px 30px 30px;
+  border-radius: 24px;
+  box-shadow: 0 8px 30px #0001;
+  text-align: center;
+}
+
+h1 {
+  margin-bottom: 24px;
+  color: #e271ad;
+}
+
+.buttons {
+  margin-bottom: 30px;
+}
+
+button {
+  background: #e271ad;
+  color: white;
+  border: none;
+  outline: none;
+  padding: 14px 32px;
+  font-size: 1.2em;
+  border-radius: 8px;
+  margin: 0 10px;
+  cursor: pointer;
+  transition: background 0.25s, transform 0.1s;
+  box-shadow: 0 2px 8px #e271ae33;
+}
+button:hover {
+  background: #c54b94;
+  transform: scale(1.07);
+}
+
+/* Lotus styles */
+.lotus-container {
+  margin-top: 10px;
+  height: 260px;
+  display: none;
+  justify-content: center;
+  align-items: flex-end;
+}
+.lotus-container.show {
+  display: flex;
+  animation: fadeIn 1s;
+}
+@keyframes fadeIn {
+  from { opacity: 0;}
+  to { opacity: 1;}
+}
+
+.lotus {
+  position: relative;
+  width: 180px;
+  height: 210px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  z-index: 1;
+  animation: sway 3.5s ease-in-out infinite alternate, growup 1.3s cubic-bezier(.7,0,.3,1) 0.2s forwards;
+}
+@keyframes sway {
+  0% { transform: rotate(-2deg) translateY(0);}
+  100% { transform: rotate(2.5deg) translateY(0);}
+}
+@keyframes growup {
+  0% { transform: translateY(80px) scaleY(0);}
+  70%{ transform: translateY(0) scaleY(1.15);}
+  100% { transform: translateY(0) scaleY(1);}
+  to { opacity: 1;}
+}
+.lotus-petal {
+  position: absolute;
+  left: 50%;
+  bottom: 44px;
+  transform: translateX(-50%) scaleY(0.2) scale(0.93);
+  width: 60px;
+  height: 110px;
+  background: radial-gradient(ellipse at 60% 10%, #fff0fb 60%, #f99ccf 100%);
+  border-radius: 60px 60px 10px 10px / 100px 100px 30px 30px;
+  opacity: 0.5;
+  box-shadow: 0 6px 24px #e271ae33;
+  transition: 
+    transform 1.2s cubic-bezier(.75,-0.15,.21,1.31),
+    opacity 0.7s;
+  z-index: 2;
+  filter: brightness(1.1) drop-shadow(0 0 10px #f99ccf44);
+}
+.lotus.bloom .petal1 { transform: translateX(-50%) scaleY(1) rotate(-28deg) scale(1.05); opacity: 1; transition-delay: 0.1s;}
+.lotus.bloom .petal2 { transform: translateX(-50%) scaleY(1) rotate(-14deg) scale(1.05); opacity: 1; transition-delay: 0.18s;}
+.lotus.bloom .petal3 { transform: translateX(-50%) scaleY(1.08) rotate(0deg) scale(1.15); opacity: 1; transition-delay: 0.26s;}
+.lotus.bloom .petal4 { transform: translateX(-50%) scaleY(1) rotate(14deg) scale(1.05); opacity: 1; transition-delay: 0.34s;}
+.lotus.bloom .petal5 { transform: translateX(-50%) scaleY(1) rotate(28deg) scale(1.05); opacity: 1; transition-delay: 0.42s;}
+.lotus.bloom .petal6 { transform: translateX(-50%) scaleY(0.75) rotate(-45deg) scale(0.95); opacity: 0.8; transition-delay: 0.54s;}
+.lotus.bloom .petal7 { transform: translateX(-50%) scaleY(0.75) rotate(45deg) scale(0.95); opacity: 0.8; transition-delay: 0.62s;}
+.lotus.bloom .petal8 { transform: translateX(-50%) scaleY(0.6) rotate(0deg) scale(0.87); opacity: 0.7; transition-delay: 0.7s;}
+.lotus:not(.bloom) .petal1,
+.lotus:not(.bloom) .petal2,
+.lotus:not(.bloom) .petal3,
+.lotus:not(.bloom) .petal4,
+.lotus:not(.bloom) .petal5,
+.lotus:not(.bloom) .petal6,
+.lotus:not(.bloom) .petal7,
+.lotus:not(.bloom) .petal8 {
+  transition-delay: 0s;
+}
+.lotus.wilt .petal1,
+.lotus.wilt .petal2,
+.lotus.wilt .petal3,
+.lotus.wilt .petal4,
+.lotus.wilt .petal5,
+.lotus.wilt .petal6,
+.lotus.wilt .petal7,
+.lotus.wilt .petal8 {
+  transform: translateX(-50%) scaleY(0.09) scale(0.8) rotate(20deg);
+  opacity: 0.25;
+  transition-delay: 0s;
+}
+.petal1 { z-index: 4;}
+.petal2 { z-index: 4;}
+.petal3 { z-index: 6;}
+.petal4 { z-index: 4;}
+.petal5 { z-index: 4;}
+.petal6 { z-index: 3;}
+.petal7 { z-index: 3;}
+.petal8 { z-index: 2;}
+.lotus-center {
+  position: absolute;
+  left: 50%;
+  bottom: 80px;
+  transform: translateX(-50%);
+  width: 38px;
+  height: 38px;
+  background: radial-gradient(circle at 70% 30%, #fffbe7 60%, #ffd0d0 100%);
+  border-radius: 50%;
+  border: 3px solid #f7b8e1;
+  box-shadow: 0 3px 15px #e271ae40;
+  z-index: 10;
+  transition: background 1s;
+  animation: centerpop 1.5s cubic-bezier(.53,.37,.66,1.8) 0.9s both;
+}
+@keyframes centerpop {
+  0% { transform: translateX(-50%) scale(0);}
+  80% { transform: translateX(-50%) scale(1.15);}
+  100% { transform: translateX(-50%) scale(1);}
+}
+.lotus-shadow {
+  position: absolute;
+  left: 50%;
+  bottom: 25px;
+  transform: translateX(-50%);
+  width: 68px;
+  height: 23px;
+  background: radial-gradient(ellipse at center, #e271ae33 47%, #fff0 100%);
+  border-radius: 50%;
+  z-index: 1;
+  opacity: 0.73;
+  filter: blur(1px);
+  animation: shadowgrow 1.3s cubic-bezier(.7,0,.3,1) 0.3s both;
+}
+@keyframes shadowgrow {
+  0% { width: 0; opacity: 0;}
+  100% { width: 68px; opacity: 0.73;}
+}
+.lotus-stem {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  width: 14px;
+  height: 70px;
+  background: linear-gradient(180deg, #7ce3b1 0%, #38b964 60%);
+  border-radius: 9px 9px 20px 20px;
+  z-index: 0;
+  box-shadow: 0 4px 20px #38b96444;
+  animation: stemgrow 1.2s cubic-bezier(.7,0,.3,1) 0.1s both;
+}
+@keyframes stemgrow {
+  0% { height: 0;}
+  100% { height: 70px;}
+}
+
+/* Bear styles */
+.bear-container {
+  margin-top: 20px;
+  height: 200px;
+  display: none;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+}
+.bear-container.show {
+  display: flex;
+  animation: fadeIn 0.5s;
+}
+.bear {
+  position: relative;
+  width: 90px;
+  height: 120px;
+  margin-top: 10px;
+  animation: bear-sway 1.8s infinite alternate cubic-bezier(.6,-0.05,.41,1.12);
+}
+@keyframes bear-sway {
+  0% { transform: rotate(-4deg);}
+  100% { transform: rotate(4deg);}
+}
+.bear-ear {
+  position: absolute;
+  top: 0;
+  width: 27px;
+  height: 27px;
+  background: #c4916d;
+  border-radius: 50%;
+  z-index: 1;
+}
+.bear-ear-left { left: 2px;}
+.bear-ear-right { right: 2px;}
+.bear-face {
+  position: absolute;
+  top: 11px;
+  left: 8px;
+  width: 66px;
+  height: 72px;
+  background: #d8b08c;
+  border-radius: 46px 46px 48px 48px / 48px 48px 55px 55px;
+  z-index: 2;
+  border: 2px solid #b88761;
+  box-shadow: 0 4px 32px #b887611b;
+}
+.bear-eye {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #563b2e;
+  border-radius: 50%;
+  top: 34px;
+  animation: bear-blink 3s infinite;
+}
+@keyframes bear-blink {
+  0%, 96%, 100% { height: 8px;}
+  98% { height: 2px;}
+}
+.bear-eye-left { left: 14px;}
+.bear-eye-right { right: 14px;}
+.bear-snout {
+  position: absolute;
+  left: 50%;
+  bottom: 11px;
+  width: 22px;
+  height: 14px;
+  background: #f4e5d2;
+  border-radius: 18px 18px 18px 18px / 14px 14px 20px 20px;
+  transform: translateX(-50%);
+  z-index: 3;
+  border: 1px solid #b88761;
+}
+.bear-nose {
+  position: absolute;
+  top: 1px;
+  left: 50%;
+  width: 8px;
+  height: 6px;
+  border-radius: 10px 10px 10px 10px / 7px 7px 11px 11px;
+  background: #563b2e;
+  transform: translateX(-50%);
+}
+.bear-mouth {
+  position: absolute;
+  left: 50%;
+  bottom: 1px;
+  width: 10px;
+  height: 5px;
+  border-bottom: 1.5px solid #b88761;
+  border-radius: 0 0 9px 9px;
+  transform: translateX(-50%);
+}
+.bear-tear {
+  position: absolute;
+  width: 5px;
+  height: 14px;
+  background: linear-gradient(180deg,#90e5ff 40%,#38afea 90%);
+  border-radius: 50% 50% 60% 60% / 65% 65% 100% 100%;
+  opacity: 0.82;
+  animation: tear-drop 1.2s infinite;
+}
+.bear-tear-left {
+  left: 10px;
+  top: 44px;
+  animation-delay: 0.1s;
+}
+.bear-tear-right {
+  right: 10px;
+  top: 44px;
+  animation-delay: 0.4s;
+}
+@keyframes tear-drop {
+  0% { opacity: 0; height: 0;}
+  10% { opacity: 0.82; height: 0;}
+  25% { opacity: 0.9; height: 14px;}
+  90% { opacity: 0.82; height: 14px;}
+  100% { opacity: 0; height: 0;}
+}
+.bear-message {
+  margin-top: 5px;
+  font-size: 1.1em;
+  color: #c54b94;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  background: #fff4fa;
+  padding: 7px 13px;
+  border-radius: 10px;
+  border: 1.5px solid #f9b8df;
+  box-shadow: 0 2px 10px #e271ae12;
+  animation: bear-msg-in 0.4s;
+}
+@keyframes bear-msg-in {
+  from { opacity: 0; transform: translateY(20px);}
+  to { opacity: 1; transform: translateY(0);}
+}
